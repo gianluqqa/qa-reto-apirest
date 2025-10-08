@@ -1,82 +1,150 @@
-# Fastify Users API
+# 🚀 API REST de Usuarios - Fastify + TypeScript
 
-A simple **REST API** built with [Fastify](https://fastify.dev/) and TypeScript.
-This project demonstrates how to structure routes, validate requests, and manage data using an **in-memory collection**, following **SOLID principles** and **Clean Architecture** practices.
+Una **API REST completa** construida con [Fastify](https://fastify.dev/) y TypeScript que demuestra las mejores prácticas de desarrollo backend, incluyendo validación de datos, manejo de errores, testing automatizado y arquitectura limpia.
 
-> Check the [documentation](docs/documentation.md) or the [API spec](docs/api.json) for full details.
+## 📋 Tabla de Contenidos
 
----
+- [Características](#-características)
+- [Tecnologías Utilizadas](#-tecnologías-utilizadas)
+- [Instalación y Configuración](#-instalación-y-configuración)
+- [Ejecución del Proyecto](#-ejecución-del-proyecto)
+- [Testing Automatizado](#-testing-automatizado)
+- [Documentación de la API](#-documentación-de-la-api)
+- [Estructura del Proyecto](#-estructura-del-proyecto)
+- [Desarrollo](#-desarrollo)
 
-## 🚀 Features
+## ✨ Características
 
-* Fast and lightweight server using **Fastify**
-* **CORS enabled** for browser or external client access
-* **Input validation** with JSON Schema:
+- 🚀 **Servidor rápido y ligero** usando Fastify
+- 🔒 **Validación robusta** con JSON Schema
+- 🌐 **CORS habilitado** para acceso desde navegadores
+- 📊 **Respuestas estandarizadas** con `ApiResponse<T>`
+- 🛡️ **Manejo global de errores**
+- 🧪 **Testing automatizado** con Jest
+- 📝 **Código limpio** siguiendo principios SOLID
+- 🏗️ **Arquitectura escalable** y mantenible
 
-  * Reject negative or zero IDs
-  * Limit IDs to **3 digits**
-  * Maximum **999 users** allowed
-* **CRUD operations** for `users` collection
-* **Consistent standardized responses** using `ApiResponse<T>` for all routes
-* **Global error handler** ensures consistent JSON errors
-* Clear code comments and maintainable structure
+### Validaciones Implementadas
 
----
+- ✅ IDs válidos (1-999)
+- ✅ Máximo 999 usuarios
+- ✅ Formato de email válido
+- ✅ Campos requeridos
+- ✅ Prevención de emails duplicados
 
-## 📦 Installation
+## 🛠️ Tecnologías Utilizadas
 
-1. Clone the repository:
+| Tecnología | Versión | Propósito |
+|------------|---------|-----------|
+| **Node.js** | 18+ | Runtime de JavaScript |
+| **TypeScript** | 5+ | Tipado estático |
+| **Fastify** | 5.6.0 | Framework web |
+| **Jest** | 30.2.0 | Testing framework |
+| **ESLint** | 9.35.0 | Linting de código |
+| **Prettier** | 3.6.2 | Formateo de código |
 
+## 🚀 Instalación y Configuración
+
+### Prerrequisitos
+
+- **Node.js** 18 o superior
+- **npm** o **pnpm** (recomendado)
+
+### Pasos de Instalación
+
+1. **Clonar el repositorio:**
    ```bash
-   git clone https://github.com/andresmdg/apirest.git
+   git clone https://github.com/gianluqqa/qa-reto-apirest.git
    cd apirest
    ```
 
-2. Install dependencies:
-
+2. **Instalar dependencias:**
    ```bash
    npm install
-   ```
+   
 
-3. Run in development mode:
-
+3. **Verificar la instalación:**
    ```bash
-   npm run dev
+   npm run test
    ```
 
-4. Or build and run in production:
+## ▶️ Ejecución del Proyecto
 
-   ```bash
-   npm run build
-   npm start
-   ```
-
----
-
-## ⚙️ Environment Variables
-
-This project uses [dotenv](https://www.npmjs.com/package/dotenv).
-Create a `.env` file in the root directory if you want to configure custom values.
-
-| Variable | Default | Description                |
-| -------- | ------- | -------------------------- |
-| `PORT`   | `3001`  | Port where the server runs |
-
----
-
-## 📡 API Endpoints
-
-### 1. Health Check
-
-**GET /**
-Checks if the service is up.
-
+### Modo Desarrollo
 ```bash
-curl -X GET http://localhost:3001/
+npm run dev
+```
+- Servidor en: `http://localhost:3001`
+- Recarga automática con `tsx watch`
+
+### Modo Producción
+```bash
+npm run build
+npm start
 ```
 
-Response:
+### Otros Comandos Útiles
+```bash
+# Linting
+npm run lint
 
+# Formateo de código
+npm run format
+
+# Testing en modo watch
+npm run test:watch
+```
+
+## 🧪 Testing Automatizado
+
+El proyecto incluye **4 pruebas automatizadas** que cubren:
+
+### ✅ Casos de Prueba Implementados
+
+1. **Creación de Usuario** - Verifica POST exitoso
+2. **Eliminación de Usuario Inexistente** - Manejo de errores 404
+3. **Validación de Email** - Rechazo de emails inválidos
+4. **Actualización de Usuario** - Flujo completo PUT
+
+### Ejecutar Tests
+```bash
+# Ejecutar todas las pruebas
+npm test
+
+# Modo watch (desarrollo)
+npm run test:watch
+
+# Con cobertura
+npm test -- --coverage
+```
+
+### Resultado Esperado
+```
+PASS test/users.test.ts
+  API Users
+    ✓ POST /users should create a user (75ms)
+    ✓ DELETE /users/:id should fail for non-existent user (2ms)
+    ✓ POST /users should validate email format and reject invalid emails (12ms)
+    ✓ PUT /users/:id should update user successfully (5ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       4 passed, 4 total
+```
+
+## 📡 Documentación de la API
+
+### Base URL
+```
+http://localhost:3001
+```
+
+### Endpoints Disponibles
+
+#### 1. Health Check
+```http
+GET /
+```
+**Respuesta:**
 ```json
 {
   "success": true,
@@ -85,183 +153,162 @@ Response:
 }
 ```
 
----
-
-### 2. List Users
-
-**GET /users**
-Retrieves all users.
-
-```bash
-curl -X GET http://localhost:3001/users
+#### 2. Listar Usuarios
+```http
+GET /users
 ```
-
-Response (empty):
-
-```json
-{
-  "success": true,
-  "message": "List of users",
-  "data": []
-}
-```
-
-Response (with users):
-
+**Respuesta:**
 ```json
 {
   "success": true,
   "message": "List of users",
   "data": [
-    { "id": 1, "name": "Alice", "email": "alice@example.com" }
+    { "id": 1, "name": "Juan", "email": "juan@ejemplo.com" }
   ]
 }
 ```
 
----
+#### 3. Crear Usuario
+```http
+POST /users
+Content-Type: application/json
 
-### 3. Create User
-
-**POST /users**
-Adds a new user. Maximum **999 users** allowed.
-
-```bash
-curl -X POST http://localhost:3001/users \
-  -H "Content-Type: application/json" \
-  -d '{"name":"Alice","email":"alice@example.com"}'
+{
+  "name": "Juan Pérez",
+  "email": "juan@ejemplo.com"
+}
 ```
-
-Successful response:
-
+**Respuesta Exitosa (201):**
 ```json
 {
   "success": true,
   "message": "User created successfully",
-  "data": { "id": 1, "name": "Alice", "email": "alice@example.com" }
+  "data": { "id": 1, "name": "Juan Pérez", "email": "juan@ejemplo.com" }
 }
 ```
 
-Errors:
+#### 4. Actualizar Usuario
+```http
+PUT /users/:id
+Content-Type: application/json
 
-```json
 {
-  "success": false,
-  "message": "Conflict",
-  "error": "Email already registered"
+  "name": "Juan Carlos",
+  "email": "juancarlos@ejemplo.com"
 }
 ```
-
-```json
-{
-  "success": false,
-  "message": "Bad Request",
-  "error": "Cannot register more users: memory limit reached"
-}
-```
-
-```json
-{
-  "success": false,
-  "message": "Bad Request",
-  "error": "User ID exceeds maximum allowed value"
-}
-```
-
----
-
-### 4. Delete User
-
-**DELETE /users/\:id**
-Removes a user by their ID. Rejects invalid or negative IDs.
-
-```bash
-curl -X DELETE http://localhost:3001/users/1
-```
-
-Successful response:
-
-```json
-{
-  "success": true,
-  "message": "User deleted successfully",
-  "data": { "id": 1, "name": "Alice", "email": "alice@example.com" }
-}
-```
-
-Errors:
-
-```json
-{
-  "success": false,
-  "message": "Not Found",
-  "error": "Resource not found"
-}
-```
-
-```json
-{
-  "success": false,
-  "message": "Bad Request",
-  "error": "Invalid user ID"
-}
-```
-
----
-
-### 5. Update User Information
-
-**PUT /users/\:id**
-Updates a user's information by ID.
-
-```bash
-curl -X PUT http://localhost:3001/users/1 \
-  -H "Content-Type: application/json" \
-  -d '{"name":"Alice","email":"alicenewmail@example.com"}'
-```
-
-Successful response:
-
+**Respuesta Exitosa (200):**
 ```json
 {
   "success": true,
   "message": "User updated successfully",
-  "data": { "id": 1, "name": "Alice", "email": "alicenewmail@example.com" }
+  "data": { "id": 1, "name": "Juan Carlos", "email": "juancarlos@ejemplo.com" }
 }
 ```
 
-Errors:
+#### 5. Eliminar Usuario
+```http
+DELETE /users/:id
+```
+**Respuesta Exitosa (200):**
+```json
+{
+  "success": true,
+  "message": "User deleted successfully",
+  "data": { "id": 1, "name": "Juan", "email": "juan@ejemplo.com" }
+}
+```
+
+### Códigos de Error
+
+| Código | Descripción |
+|--------|-------------|
+| **400** | Bad Request - Datos inválidos |
+| **404** | Not Found - Usuario no encontrado |
+| **409** | Conflict - Email ya registrado |
+| **500** | Internal Server Error - Error del servidor |
+
+## 📁 Estructura del Proyecto
+
+```
+apirest/
+├── src/                    # Código fuente
+│   ├── app.ts              # Configuración de Fastify
+│   ├── main.ts             # Punto de entrada
+│   ├── type.ts             # Definiciones de tipos
+│   ├── response.ts         # Utilidades de respuesta
+│   ├── user.service.ts     # Lógica de negocio
+│   └── user.schema.ts      # Esquemas de validación
+├── test/                   # Pruebas automatizadas
+│   └── users.test.ts       # Tests de la API
+├── docs/                   # Documentación
+│   ├── api.yaml           # Especificación OpenAPI
+│   └── documentation.md   # Documentación detallada
+├── evidences/             # Evidencias de testing
+├── package.json           # Dependencias y scripts
+├── tsconfig.json          # Configuración TypeScript
+├── jest.config.cjs        # Configuración Jest
+└── README.md              # Este archivo
+```
+
+## 🔧 Desarrollo
+
+### Configuración del Entorno
+
+1. **Variables de Entorno:**
+   ```bash
+   # Crear archivo .env (opcional)
+   PORT=3001
+   NODE_ENV=development
+   ```
+
+2. **Configuración de TypeScript:**
+   - Compilación a ES6 modules
+   - Strict mode habilitado
+   - Path mapping configurado
+
+3. **Configuración de ESLint:**
+   - Reglas estrictas habilitadas
+   - Formato consistente
+   - Detección de errores
+
+### Flujo de Desarrollo
+
+1. **Hacer cambios** en el código
+2. **Ejecutar tests** para verificar funcionalidad
+3. **Ejecutar linter** para mantener calidad
+4. **Formatear código** con Prettier
+5. **Commit y push** de cambios
+
+### Scripts Disponibles
 
 ```json
 {
-  "success": false,
-  "message": "Not Found",
-  "error": "Resource not found"
+  "dev": "tsx watch src/main.ts",           // Desarrollo con recarga
+  "build": "rimraf lib && tsc",             // Compilación
+  "start": "node lib/main.js",             // Ejecución producción
+  "test": "cross-env NODE_ENV=test jest",  // Testing
+  "lint": "eslint src",                     // Linting
+  "format": "prettier --write ."           // Formateo
 }
 ```
 
-```json
-{
-  "success": false,
-  "message": "Conflict",
-  "error": "Email already registered"
-}
-```
+## 🎯 Características Técnicas Destacadas
 
-```json
-{
-  "success": false,
-  "message": "Bad Request",
-  "error": "Invalid user ID"
-}
-```
+- **Arquitectura Limpia**: Separación clara de responsabilidades
+- **Validación Robusta**: Esquemas JSON Schema para todos los endpoints
+- **Manejo de Errores**: Respuestas consistentes y informativas
+- **Testing Comprehensivo**: Cobertura de casos exitosos y de error
+- **Código Mantenible**: Comentarios claros y estructura organizada
+- **Performance**: Fastify para máxima velocidad
+- **Escalabilidad**: Fácil extensión para nuevas funcionalidades
+
+## 👨‍💻 Desarrollador
+
+**Gian Luca Caravone**
+
+Este proyecto fue desarrollado como demostración de habilidades técnicas para aplicaciones de desarrollo backend.
 
 ---
 
-## 🧑‍💻 Development Notes
-
-* Data is stored in memory → restarting the server resets all users.
-* Validation ensures only valid **name**, **email**, and **ID** are accepted.
-* Maximum **999 users** to prevent memory overload.
-* All responses follow the **`ApiResponse<T>` schema** for consistency.
-* Code follows **SOLID principles** and **Clean Architecture**, making it easy to extend.
-* This project serves as a **learning starter template** with proper error handling and validation.
+**¡Gracias por revisar mi proyecto!** 🚀
