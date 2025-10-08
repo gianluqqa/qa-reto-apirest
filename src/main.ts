@@ -2,19 +2,21 @@
 import { createApp } from './app.js'
 
 // Variables
-const { app } = createApp() // Get the app instance
-const PORT = Number(process.env['PORT']) || 3001 // Get PORT from environment variables or use default port
+export const { app } = createApp() // Exportamos la app para tests
+const PORT = Number(process.env['PORT']) || 3001
 
-// Running server
-app.listen({ port: PORT }, () => {
-  console.log(
-    [
-      `API Server started on PORT :${PORT}`,
-      'Press CTRL-C to stop',
-      '',
-      'Index:',
-      `http://localhost:${PORT}/`,
-      '',
-    ].join('\n')
-  )
-})
+// Running server solo si no estamos en test
+if (process.env['NODE_ENV'] !== 'test') {
+  app.listen({ port: PORT }, () => {
+    console.log(
+      [
+        `API Server started on PORT :${PORT}`,
+        'Press CTRL-C to stop',
+        '',
+        'Index:',
+        `http://localhost:${PORT}/`,
+        '',
+      ].join('\n')
+    )
+  })
+}
