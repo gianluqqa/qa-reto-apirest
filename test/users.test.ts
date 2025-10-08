@@ -1,5 +1,4 @@
-import { app } from '../src/main.ts'
-import { build } from 'fastify'
+import { app } from '../src/main.js'
 
 describe('API Users', () => {
   it('POST /users should create a user', async () => {
